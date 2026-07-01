@@ -14,11 +14,4 @@ public class User {
 	private Long id;
 	private String name;
 
-	@OneToOne(mappedBy = "user")
-	private Food food;
-
-	public void addFood(Food food) {
-		this.food = food;
-		food.setUser(this); // 객체 자신을 실제 외래키의 주인에게 주게 됨
-	}
 }
