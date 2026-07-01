@@ -18,6 +18,7 @@ public class Food {
 	private String name;
 	private double price;
 
-	@OneToMany(mappedBy = "food")
-	private List<Order> orderList = new ArrayList<>();
+	@ManyToOne // default Eager reason: One 하나의 객체이기 때문에 즉시로딩
+	@JoinColumn(name = "user_id")
+	private User user;
 }

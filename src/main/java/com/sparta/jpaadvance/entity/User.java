@@ -17,6 +17,7 @@ public class User {
 	private Long id;
 	private String name;
 
-	@OneToMany(mappedBy = "user")
-	private List<Order> orderList = new ArrayList<>();
+	@OneToMany(mappedBy = "user") // default Lazy 이유: Many == List 여러개이기 때문에 필요로 한 것을 가져오기 위해 지연로딩
+	private List<Food> foodList = new ArrayList<>();
+
 }
